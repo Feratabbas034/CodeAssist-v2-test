@@ -9,4 +9,12 @@
         <item>reply</item>
         <item>reply_all</item>
     </string-array>
+    <string-array name="ai_providers">
+        <item>OpenAI</item>
+        <item>Gemini</item>
+    </string-array>
+    <string-array name="ai_provider_values">
+        <item>openai</item>
+        <item>gemini</item>
+    </string-array>
 </resources>

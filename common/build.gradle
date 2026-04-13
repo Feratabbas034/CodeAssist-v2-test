@@ -5,6 +5,10 @@ plugins {
 apply plugin: 'kotlin-android'
 
 android {
+    buildFeatures {
+        buildConfig = true
+    }
+    namespace "com.tyron.common"
     compileSdk 31
 
     defaultConfig {
@@ -24,6 +28,10 @@ android {
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = "1.8"
     }
 }
 

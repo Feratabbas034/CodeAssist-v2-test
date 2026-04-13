@@ -28,6 +28,8 @@ import com.tyron.builder.project.api.JavaModule;
 import com.tyron.builder.project.api.Module;
 import com.tyron.code.ApplicationLoader;
 import com.tyron.code.R;
+import com.tyron.code.ui.editor.ai.AIManager;
+import com.tyron.code.ui.editor.ai.AIProvider;
 import com.tyron.code.ui.editor.language.LanguageManager;
 import com.tyron.code.ui.editor.language.java.JavaLanguage;
 import com.tyron.code.ui.editor.shortcuts.ShortcutAction;
@@ -421,6 +423,17 @@ public class CodeEditorFragment extends Fragment implements Savable,
     }
 
     private void addCodeActions(Menu menu, JavaCompilerService compiler) {
+        menu.add(Menu.NONE, Menu.NONE, Menu.NONE, R.string.ai_fix_code)
+                .setOnMenuItemClickListener(item -> {
+                    aiAction("Fix this code:\n\n" + mEditor.getText().toString());
+                    return true;
+                });
+        menu.add(Menu.NONE, Menu.NONE, Menu.NONE, R.string.ai_complete_code)
+                .setOnMenuItemClickListener(item -> {
+                    aiAction("Complete this code:\n\n" + mEditor.getText().toString());
+                    return true;
+                });
+
         if (compiler == null) {
             return;
         }
@@ -465,6 +478,33 @@ public class CodeEditorFragment extends Fragment implements Savable,
                 Log.d("getCodeActions()", "Unable to get code actions", e);
             }
         }
+    }
+
+    private void aiAction(String prompt) {
+        AIProvider provider = AIManager.getInstance(requireContext()).getSelectedProvider();
+        if (provider == null) {
+            String providerName = AIManager.getInstance(requireContext()).getSelectedProviderName();
+            ApplicationLoader.showToast(getString(R.string.ai_assistant_no_key, providerName));
+            return;
+        }
+
+        ApplicationLoader.showToast("AI is thinking...");
+        provider.sendMessage(prompt, new AIProvider.Callback() {
+            @Override
+            public void onSuccess(String response) {
+                if (isAdded()) {
+                    mEditor.setText(response);
+                    ApplicationLoader.showToast("AI action completed");
+                }
+            }
+
+            @Override
+            public void onError(String error) {
+                if (isAdded()) {
+                    ApplicationLoader.showToast(getString(R.string.ai_assistant_error, error));
+                }
+            }
+        });
     }
 
     private static final class CodeEditorEventListener implements EditorEventListener {

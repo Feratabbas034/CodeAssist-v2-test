@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <ListPreference
+        android:defaultValue="openai"
+        android:entries="@array/ai_providers"
+        android:entryValues="@array/ai_provider_values"
+        android:key="ai_provider"
+        android:title="@string/settings_ai_provider_title" />
+
+    <PreferenceCategory
+        android:title="OpenAI Settings"
+        app:dependency="ai_provider"
+        app:iconSpaceReserved="false">
+
+        <EditTextPreference
+            android:key="ai_openai_api_key"
+            android:title="@string/settings_ai_openai_key_title"
+            app:iconSpaceReserved="false" />
+
+        <EditTextPreference
+            android:defaultValue="gpt-3.5-turbo"
+            android:key="ai_openai_model"
+            android:title="@string/settings_ai_openai_model_title"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="Gemini Settings"
+        app:dependency="ai_provider"
+        app:iconSpaceReserved="false">
+
+        <EditTextPreference
+            android:key="ai_gemini_api_key"
+            android:title="@string/settings_ai_gemini_key_title"
+            app:iconSpaceReserved="false" />
+
+        <EditTextPreference
+            android:defaultValue="gemini-pro"
+            android:key="ai_gemini_model"
+            android:title="@string/settings_ai_gemini_model_title"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+</PreferenceScreen>
