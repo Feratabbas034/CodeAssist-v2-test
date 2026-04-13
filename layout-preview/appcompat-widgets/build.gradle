@@ -3,6 +3,7 @@ plugins {
 }
 
 android {
+    namespace "com.tyron.layout.appcompat"
     compileSdk 31
 
     defaultConfig {

@@ -3,6 +3,7 @@ plugins {
 }
 
 android {
+    namespace "com.tyron.xml"
     compileSdk 31
 
     defaultConfig {

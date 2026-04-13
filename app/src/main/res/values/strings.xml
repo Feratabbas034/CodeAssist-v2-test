@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="about_contact_us">Contact Us</string>
+    <string name="error_dir_access">Directory cannot be accessed</string>
 
     <string name="app_name">CodeAssist</string>
     <string name="hello_world">Hello world!</string>
@@ -183,6 +185,24 @@
     <!-- Library manager -->
     <string name="library_manager_title">%1s Libraries</string>
     <string name="group_id">Group Id</string>
+
+    <!-- AI Settings -->
+    <string name="settings_ai_title">AI Assistant</string>
+    <string name="settings_ai_desc">Configure AI providers and API keys</string>
+    <string name="settings_ai_provider_title">AI Provider</string>
+    <string name="settings_ai_openai_key_title">OpenAI API Key</string>
+    <string name="settings_ai_gemini_key_title">Gemini API Key</string>
+    <string name="settings_ai_openai_model_title">OpenAI Model</string>
+    <string name="settings_ai_gemini_model_title">Gemini Model</string>
+
+    <!-- AI Assistant -->
+    <string name="ai_assistant_title">AI Assistant</string>
+    <string name="ai_assistant_hint">Ask something...</string>
+    <string name="ai_assistant_send">Send</string>
+    <string name="ai_assistant_error">Error: %1$s</string>
+    <string name="ai_assistant_no_key">API Key not set for %1$s. Please check settings.</string>
+    <string name="ai_fix_code">AI Fix Code</string>
+    <string name="ai_complete_code">AI Complete Code</string>
     <string name="artifact_id">Artifact Id</string>
     <string name="version_name">Version Name</string>
     <string name="menu_display_dependencies">List dependencies</string>

@@ -3,6 +3,7 @@ plugins {
 }
 
 android {
+    namespace "io.github.rosemoe.sora"
     compileSdk 31
 
     defaultConfig {

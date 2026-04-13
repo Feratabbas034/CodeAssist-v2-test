@@ -18,6 +18,7 @@ import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
 import com.tyron.builder.log.LogViewModel;
 import com.tyron.code.R;
+import com.tyron.code.ui.editor.ai.AIAssistantFragment;
 import com.tyron.code.ui.editor.impl.text.rosemoe.CodeEditorFragment;
 import com.tyron.code.ui.editor.log.AppLogFragment;
 import com.tyron.code.ui.editor.shortcuts.ShortcutItem;
@@ -90,6 +91,10 @@ public class BottomEditorFragment extends Fragment {
                     break;
                 case 2:
                     tab.setText("Debug");
+                    break;
+                case 3:
+                    tab.setText("AI");
+                    break;
             }
         }).attach();
 
@@ -177,12 +182,14 @@ public class BottomEditorFragment extends Fragment {
                     return AppLogFragment.newInstance(LogViewModel.APP_LOG);
                 case 2:
                     return AppLogFragment.newInstance(LogViewModel.DEBUG);
+                case 3:
+                    return AIAssistantFragment.newInstance();
             }
         }
 
         @Override
         public int getItemCount() {
-            return 3;
+            return 4;
         }
     }
 }

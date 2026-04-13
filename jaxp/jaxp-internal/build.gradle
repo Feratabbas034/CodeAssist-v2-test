@@ -3,6 +3,7 @@ plugins {
 }
 
 android {
+    namespace "com.tyron.jaxp_internal"
     compileSdk 31
 
     defaultConfig {

@@ -3,6 +3,7 @@ plugins {
 }
 
 android {
+    namespace "com.tyron.layout.constraintlayout"
     compileSdk 31
 
     defaultConfig {

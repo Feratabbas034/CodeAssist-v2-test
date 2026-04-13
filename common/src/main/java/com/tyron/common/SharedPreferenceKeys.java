@@ -12,4 +12,10 @@ public class SharedPreferenceKeys {
     public static final String JAVA_COMPLETIONS_TARGET_VERSION = "javaCompletionsTargetVersion";
     public static final String JAVA_COMPLETIONS_SOURCE_VERSION = "javaCompletionsSourceVersion";
     public static final String KOTLIN_HIGHLIGHTING = "kotlin_error_highlight";
+
+    public static final String AI_PROVIDER = "ai_provider";
+    public static final String AI_OPENAI_API_KEY = "ai_openai_api_key";
+    public static final String AI_GEMINI_API_KEY = "ai_gemini_api_key";
+    public static final String AI_OPENAI_MODEL = "ai_openai_model";
+    public static final String AI_GEMINI_MODEL = "ai_gemini_model";
 }
