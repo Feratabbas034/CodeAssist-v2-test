@@ -33,7 +33,7 @@ public class AboutUsFragment extends Fragment {
                 .addItem(versionElement)
                 .addGroup(getString(R.string.contact_group_title))
                 .addItem(createGithubElement("tyron12233/CodeAssist", getString(R.string.app_source_title)))
-//                .addItem(createEmail("contact.tyronscott@gmail.com", getString(R.string.about_contact_us)))
+                .addItem(createEmail("contact.tyronscott@gmail.com", getString(R.string.about_contact_us)))
                 .addGroup(getString(R.string.sketchub_team))
                 .addItem(createGithubElement("ThatSketchub", "Github"))
                 .addGroup(getString(R.string.community))
@@ -45,7 +45,7 @@ public class AboutUsFragment extends Fragment {
     public Element createGithubElement(String id, String title) {
         Element gitHubElement = new Element();
         gitHubElement.setTitle(title);
-//        gitHubElement.setIconDrawable(R.drawable.about_icon_github);
+        gitHubElement.setIconDrawable(R.drawable.about_icon_github);
         gitHubElement.setIconTint(R.color.colorControlNormal);
         gitHubElement.setValue(id);
 
@@ -61,7 +61,7 @@ public class AboutUsFragment extends Fragment {
     public Element createEmail(String email, String title) {
         Element emailElement = new Element();
         emailElement.setTitle(title);
-//        emailElement.setIconDrawable(R.drawable.about_icon_email);
+        emailElement.setIconDrawable(R.drawable.about_icon_email);
         emailElement.setIconTint(R.color.colorControlNormal);
 
         Intent intent = new Intent(Intent.ACTION_SENDTO);
